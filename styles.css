@@ -216,3 +216,12 @@ footer{color:#707079;font-size:11px;padding-top:6px}
  .tutorial-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.maincontent>*{animation:none}}
+
+/* White, readable instructions; reserve muted colors for metadata and navigation. */
+.detailbody p,.detailbody ol,.detailbody ul,.detailbody li,
+.listing-ai-prompt-text,.quote,.notice,.panel p:not(.muted),
+.website p,.season-card p,.tutorial-reference figcaption{color:#fff}
+.tutorial-note{color:#fff!important}
+.detailbody strong,.listing-ai-prompt-text strong,.notice strong,
+.tutorial-reference figcaption strong{color:#fff;font-weight:750}
+.listing-ai-steps a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}

@@ -65,48 +65,48 @@ listingAI:[
     "id": "description",
     "icon": "📝",
     "title": "AI-Optimized Product Descriptions",
-    "explanation": "Optimized descriptions can make listings easier to find in search, attract interested buyers, and increase the chance of a sale. Clear and accurate details also help buyers make informed decisions.",
+    "explanation": "Optimized descriptions can make listings **easier to find in search**, attract interested buyers, and **increase the chance of a sale**. Clear and accurate details also help buyers make informed decisions.",
     "steps": [
       "Open ChatGPT at https://chatgpt.com.",
-      "Upload all available images of your product, including different angles, tags, packaging, and close-ups.",
-      "Provide additional information such as size, condition, brand, and included accessories.",
-      "Copy and paste the prompt below into the same conversation.",
-      "Review the generated description for accuracy before publishing your listing."
+      "**Upload all available images** of your product, including **different angles, tags, packaging, and close-ups**.",
+      "Provide additional information such as **size, condition, brand, and included accessories**.",
+      "**Copy and paste the prompt** below into the same conversation.",
+      "**Review the generated description for accuracy** before publishing your listing."
     ],
     "promptTitle": "Product Description Prompt",
     "prompt": "You are an expert resale listing writer specializing in Depop SEO, buyer psychology, and high-converting product descriptions.\n\n\nAnalyze the photos and information I provide and create the strongest possible listing for the item, whether it is clothing, jewelry, accessories, shoes, collectibles, electronics, or anything else.\n\n\n**LISTING RULES:**\n\n- Aim for 900–999 characters, including hashtags, without exceeding the marketplace's character limit.\n- Start with a strong, searchable product title that includes the actual brand, model, color, and item type when known.\n- Place the most important keywords near the beginning.\n- Write a natural, persuasive opening that makes the product appealing.\n- Include 4–6 easy-to-read bullet points highlighting verified features, condition, size, color, materials, and included accessories.\n- Use relevant aesthetic, style, occasion, gift, and product-specific search keywords naturally.\n- Include 10–15 relevant short search phrases near the bottom, introduced with “♡ Search:”, without unnecessary repetition.\n- End with exactly five highly relevant hashtags for Depop.\n- Never mention unrelated brands, models, or trending products just to attract clicks.\n- Never invent measurements, condition, authenticity, materials, packaging, or product features. Omit unknown details and ask me if essential information is missing.\n- Use a friendly, confident, professional tone. Avoid robotic language, excessive capitalization, spam, and unnecessary filler.\n- Use minimal emojis to make the description visually appealing.\n- Include “‼️ OPEN TO REASONABLE OFFERS!” if offers are accepted.\n- Include “📦 Carefully packaged & ready to ship!” only if the item is actually ready to ship.\n- Mention bundle discounts or free shipping only if I confirm they are offered.\n\n**OUTPUT STRUCTURE:**\n\n1. Search-optimized product title\n2. Engaging opening paragraph\n3. Product details in bullet points\n4. Offer and shipping information\n5. Relevant search phrases\n6. Five targeted hashtags\n\nIf I request multiple descriptions for the same item, make each version genuinely different in its opening, keyword placement, and phrasing while keeping all product facts consistent.\n\n\nBefore responding, check the character count, accuracy, readability, and keyword relevance. Return only the finished, copy-ready description unless I request additional analysis.",
     "copyLabel": "Copy Description Prompt",
-    "tip": "Upload as many clear product images as possible. The more accurate information ChatGPT receives, the more detailed, relevant, and effective your description can be."
+    "tip": "Upload **as many clear product images as possible**. The more accurate information ChatGPT receives, the more detailed, relevant, and effective your description can be."
   },
   {
     "id": "thumbnail",
     "icon": "📷",
     "title": "AI-Optimized Product Thumbnails",
-    "explanation": "Professional thumbnails can help products stand out, attract more clicks, and increase buyer interest. Always prioritize an accurate representation of the actual item over aesthetics.",
+    "explanation": "Professional thumbnails can help products stand out, **attract more clicks**, and increase buyer interest. Always prioritize an **accurate representation of the actual item** over aesthetics.",
     "steps": [
       "Open ChatGPT at https://chatgpt.com.",
-      "Upload clear images of your actual product from multiple angles.",
-      "Copy and paste the prompt below into the same conversation.",
-      "Generate the thumbnail and compare it with your original product images.",
-      "Make sure the product's shape, color, details, and condition remain accurate.",
-      "Use the thumbnail only if it complies with the marketplace's image policies, and include original, unedited product photos in your listing."
+      "Upload **clear images of your actual product** from **multiple angles**.",
+      "**Copy and paste the prompt** below into the same conversation.",
+      "Generate the thumbnail and **compare it with your original product images**.",
+      "Make sure the product's **shape, color, details, and condition** remain accurate.",
+      "Use the thumbnail only if it complies with the **marketplace's image policies**, and include **original, unedited product photos** in your listing."
     ],
     "promptTitle": "Product Thumbnail Prompt",
     "prompt": "Create a professional, high-converting resale listing thumbnail using my uploaded product photo as the reference.\n\n\n**STRICT PRODUCT ACCURACY:**\n\n- Preserve the exact product shape, proportions, size, colors, texture, design, and visible details.\n- Keep every existing logo, engraving, label, pattern, button, and accessory accurate.\n- Do not add logos, remove flaws, change the product's condition, or invent missing details.\n- The finished image must accurately represent the actual item the buyer will receive.\n\n**PHOTOGRAPHY STYLE:**\n\n- Use soft, realistic studio lighting and natural shadows.\n- Create a clean, premium background that complements the product without distracting from it.\n- Center the entire item in a square 1:1 composition with enough space around the edges to prevent cropping.\n- Make the product sharp, detailed, and immediately recognizable, even as a small thumbnail.\n- Preserve realistic materials, reflections, and textures. Avoid excessive smoothing, artificial glow, or an obvious AI-generated appearance.\n- Do not add text, watermarks, borders, or props unless requested.\n\nThe result should look like a professionally photographed version of my actual product, not a redesigned or recreated product. Prioritize accuracy over aesthetics whenever the two conflict. If creating multiple thumbnails, vary the background, framing, and lighting slightly while keeping the product identical.",
     "copyLabel": "Copy Thumbnail Prompt",
-    "tip": "Upload multiple clear images of your product to help ChatGPT preserve its exact shape, proportions, logos, colors, and textures. Always check generated images for inaccuracies before publishing."
+    "tip": "Upload **multiple clear images** of your product to help ChatGPT preserve its exact shape, proportions, logos, colors, and textures. Always **check generated images for inaccuracies** before publishing."
   }
 ],
 listing:[
-["📝","Product titles",["Lead with the exact brand, product type, color, size or model that matters.","Use descriptive language buyers actually search for. Skip keyword stuffing and unrelated brands.","Example: “Black digital watch with resin strap – 42 mm”."]],
-["📋","Product descriptions",["Open with one short useful sentence, then condition, size, material, included items and any flaws.","Disclose modifications, missing tags or packaging, and only make verified claims.","Tell buyers your realistic handling time. Keep text readable and scan-friendly."]],
-["#","Keywords and hashtags",["Include relevant search phrases naturally and accurate product categories.","Select a few relevant hashtags where the marketplace supports them.","Avoid misleading, unrelated, or excessive keywords."]],
-["📷","Product photography",["Use natural, even light, a clean background and a sharp lens.","Show front, back, sides, labels, relevant details and every flaw. Use your actual product.","Crop consistently and avoid edits that misrepresent color, condition or size."]],
-["▧","Thumbnails",["Choose a clear first image with the product centered, filling most of the frame.","Test different original photos to see what draws quality buyer interest.","Keep text, logos and graphics minimal; do not cover important product details."]],
-["$","Pricing strategies",["Research completed sales for the exact model, size and condition rather than assuming asking prices equal sales.","Calculate landed cost, platform fees, postage, packaging and expected net profit.","Set a minimum profitable price and keep a reserve for returns or defects."]],
-["%","Discounts and offers",["Work backward from the target sale price. Example: a $35 target with a 35% discount needs about $53.85 before discount.","Be transparent and follow marketplace policies on pricing and promotions.","Respond to genuine offers without promising free items or off-platform payment."]],
-["↗","Increasing listing visibility",["Keep stock quantities and categories accurate; use fresh, useful photos and attributes.","Avoid duplicate/spam listings or activity that violates marketplace policies.","Review what buyers ask and use that feedback to improve your listings."]],
-["✓","Improving buyer conversion",["Make photos, size and shipping information clear so buyers know what to expect.","Answer buyer questions professionally and promptly; keep transactions on permitted channels.","Measure completed sales, profit, delivery performance and returns rather than only likes."]]
+["📝","Product titles",["Lead with the **exact brand, product type, color, size or model** that matters.","Use **descriptive language buyers actually search for**. Skip keyword stuffing and unrelated brands.","Example: “Black digital watch with resin strap – 42 mm”."]],
+["📋","Product descriptions",["Open with one short useful sentence, then **condition, size, material, included items and any flaws**.","**Disclose modifications, missing tags or packaging**, and only make verified claims.","Tell buyers your **realistic handling time**. Keep text readable and scan-friendly."]],
+["#","Keywords and hashtags",["Include **relevant search phrases** naturally and accurate product categories.","Select a **few relevant hashtags** where the marketplace supports them.","**Avoid misleading, unrelated, or excessive keywords**."]],
+["📷","Product photography",["Use **natural, even light**, a clean background and a sharp lens.","Show front, back, sides, labels, relevant details and **every flaw**. Use your actual product.","Crop consistently and **avoid edits that misrepresent color, condition or size**."]],
+["▧","Thumbnails",["Choose a clear first image with the **product centered**, filling most of the frame.","Test **different original photos** to see what draws quality buyer interest.","Keep text, logos and graphics minimal; **do not cover important product details**."]],
+["$","Pricing strategies",["**Research completed sales** for the exact model, size and condition rather than assuming asking prices equal sales.","Calculate landed cost, platform fees, postage, packaging and **expected net profit**.","Set a **minimum profitable price** and keep a reserve for returns or defects."]],
+["%","Discounts and offers",["Work backward from the **target sale price**. Example: a $35 target with a 35% discount needs about **$53.85 before discount**.","Be transparent and follow **marketplace policies** on pricing and promotions.","Respond to **genuine offers** without promising free items or off-platform payment."]],
+["↗","Increasing listing visibility",["Keep **stock quantities and categories accurate**; use fresh, useful photos and attributes.","Avoid **duplicate/spam listings** or activity that violates marketplace policies.","Review what buyers ask and **use that feedback** to improve your listings."]],
+["✓","Improving buyer conversion",["Make **photos, size and shipping information clear** so buyers know what to expect.","Answer buyer questions **professionally and promptly**; keep transactions on permitted channels.","Measure **completed sales, profit, delivery performance and returns** rather than only likes."]]
 ]
 };
 

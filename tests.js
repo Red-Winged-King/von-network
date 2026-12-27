@@ -29,6 +29,9 @@ assert.match(html(),/No supplier passwords or information/);
 assert.equal(count(route("shipping"),"<details"),5);
 assert.doesNotMatch(html(),/<details\b[^>]*\bopen\b/);
 assert.match(html(),/Copy pickup instructions/);
+assert.match(html(),/<strong>correct label<\/strong>/);
+assert.match(html(),/<strong>package count and combined estimated weight<\/strong>/);
+assert.doesNotMatch(html(),/\*\*/,"no raw instructional emphasis markers in shipping guide");
 assert.match(html(),/exclusively for Poshmark orders/);
 assert.match(route("products"),/Add Product/);
 assert.match(html(),/No products yet/);
@@ -60,8 +63,15 @@ assert.equal(count(html(),'<a href="https://chatgpt.com" target="_blank" rel="no
 assert.match(html(),/900–999 characters/);
 assert.match(html(),/Return only the finished, copy-ready description unless I request additional analysis\./);
 assert.match(html(),/Prioritize accuracy over aesthetics whenever the two conflict\./);
-assert.match(html(),/include original, unedited product photos in your listing/);
+assert.match(html().replace(/<\/?strong>/g,""),/include original, unedited product photos in your listing/);
+assert.match(html(),/<strong>Upload all available images<\/strong>/);
+assert.match(html(),/<strong>original, unedited product photos<\/strong>/);
+assert.match(html(),/<strong>\*\*STRICT PRODUCT ACCURACY:\*\*<\/strong>/);
+const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
+assert.match(css,/\.listing-ai-prompt-text,\.quote,\.notice,\.panel p:not\(\.muted\),[\s\S]*?color:#fff}/);
+assert.match(css,/\.tutorial-reference figcaption strong\{color:#fff;font-weight:750}/);
 assert.match(html(),/More listing tips/);
+assert.doesNotMatch(html().replace(/<pre[\s\S]*?<\/pre>/g,""),/\*\*/,"no raw instructional emphasis markers outside the prompts");
 async function testPromptCopy(){
   for(const p of window.VON_DATA.listingAI){
     const button={dataset:{action:"copy-listing-prompt",id:p.id},textContent:p.copyLabel};
