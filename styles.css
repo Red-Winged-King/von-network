@@ -242,3 +242,41 @@ footer{color:#707079;font-size:11px;padding-top:6px}
 .community-unlocked{display:inline-flex;align-items:center;gap:6px;color:#9ce9ad;font-size:12px;font-weight:700;white-space:nowrap}
 .community-unlocked .ui-icon{width:15px;height:15px}
 @media(max-width:480px){.community-status{align-items:stretch;flex-direction:column}.community-status .btn{width:100%}.auth-options .formgrid{grid-template-columns:1fr}}
+
+/* Suppliers: continuous announcement banner with an accessible pause control. */
+.supplier-banner {
+  position:relative; overflow:hidden; border:1px solid #ff324d;
+  border-radius:10px; margin:0 0 22px; min-height:144px;
+  background:linear-gradient(105deg,#1b0e13,#3a101c 48%,#1b0e13);
+  box-shadow:inset 0 0 30px #ff28430c,0 4px 22px #ff284316;
+  display:flex;align-items:center;
+}
+.supplier-banner-window {width:100%;overflow:hidden;container-type:inline-size;}
+.supplier-banner-track {
+  display:flex;width:max-content;align-items:center;
+  animation:supplier-banner-scroll 14s linear infinite;will-change:transform;
+}
+.supplier-banner-copy {
+  flex:0 0 auto; min-width:100cqw; width:max-content; padding:18px clamp(18px,4vw,48px);
+  text-align:center;color:#fff;font-weight:850; font-size:clamp(29px,5cqw,66px);
+  letter-spacing:-.035em;line-height:1.16;white-space:nowrap;
+}
+.supplier-banner-copy span {color:#ff405b;text-shadow:0 0 20px #ff405b48}
+.supplier-banner-pause {
+  position:absolute;right:10px;bottom:9px;display:grid;place-items:center;
+  width:32px;height:32px;background:#150e12e8;border:1px solid #75313c;
+  border-radius:6px;color:#fff;cursor:pointer;z-index:1;
+}
+.supplier-banner-pause .ui-icon {width:17px;height:17px}
+.supplier-banner.is-paused .supplier-banner-track {animation-play-state:paused}
+@keyframes supplier-banner-scroll {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+  .supplier-banner{min-height:114px;margin-bottom:16px}
+  .supplier-banner-copy{font-size:clamp(23px,6cqw,38px);padding:14px 24px}
+  .supplier-banner-pause{right:7px;bottom:7px;width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .supplier-banner-track{animation:none;transform:none;width:100%;will-change:auto}
+  .supplier-banner-copy{min-width:0;width:100%;white-space:normal}
+  .supplier-banner-copy+.supplier-banner-copy,.supplier-banner-pause{display:none}
+}
