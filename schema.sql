@@ -237,4 +237,108 @@ insert into public.websites(id,name,url,description,category,pricing,sort_order)
 ('site-31','Notion','https://www.notion.so','Organize notes, checklists and resources.','Business & Organization','Free + paid plans',31),
 ('site-32','Google Calendar','https://calendar.google.com','Plan shipping, stock and seasonal deadlines.','Business & Organization','Free + paid Workspace',32);
 
+-- A shared code unlocks community contributions for authenticated members.
+-- The code hash is provisioned separately, never committed to the repository.
+create table private.von_community_config (
+  singleton boolean primary key default true check (singleton),
+  code_hash text not null,
+  revision uuid not null default gen_random_uuid()
+);
+create table private.von_community_members (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  revision uuid not null,
+  granted_at timestamptz not null default now()
+);
+create table private.von_community_attempts (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  attempted_at timestamptz not null default now()
+);
+create index von_community_attempts_user_idx on private.von_community_attempts(user_id,attempted_at);
+create index von_community_attempts_time_idx on private.von_community_attempts(attempted_at);
+alter table private.von_community_config enable row level security;
+alter table private.von_community_members enable row level security;
+alter table private.von_community_attempts enable row level security;
+revoke all on private.von_community_config,private.von_community_members,private.von_community_attempts from public,anon,authenticated;
+-- The non-exposed schema only permits calls to specifically granted functions, not tables.
+grant usage on schema private to authenticated;
+
+create function private.community_can_contribute() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select (select auth.uid()) is not null and
+    ((select public.is_admin()) or exists(
+      select 1 from private.von_community_members m
+      join private.von_community_config c on c.revision=m.revision
+      where m.user_id=(select auth.uid())
+    ));
+$$;
+revoke all on function private.community_can_contribute() from public,anon,authenticated;
+grant execute on function private.community_can_contribute() to authenticated;
+create function public.can_contribute() returns boolean
+language sql stable security invoker set search_path = '' as $$
+  select private.community_can_contribute();
+$$;
+revoke all on function public.can_contribute() from public,anon,authenticated;
+grant execute on function public.can_contribute() to authenticated;
+
+create function private.community_join(access_code text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  cfg private.von_community_config%rowtype;
+begin
+  if uid is null then return jsonb_build_object('ok',false,'message','Sign in first.'); end if;
+  if private.community_can_contribute() then return jsonb_build_object('ok',true); end if;
+  select * into cfg from private.von_community_config where singleton;
+  if not found then return jsonb_build_object('ok',false,'message','Community access is not configured yet.'); end if;
+  -- Serialize attempts to enforce the per-account and shared rate limits.
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('von-community-join'));
+  if (select count(*) from private.von_community_attempts where user_id=uid and attempted_at>now()-interval '15 minutes')>=5
+     or (select count(*) from private.von_community_attempts where attempted_at>now()-interval '15 minutes')>=30 then
+    return jsonb_build_object('ok',false,'message','Too many attempts. Try again in 15 minutes.');
+  end if;
+  delete from private.von_community_attempts where attempted_at<now()-interval '24 hours';
+  insert into private.von_community_attempts(user_id) values(uid);
+  if access_code is null or octet_length(access_code)>72 or length(access_code)=0
+     or extensions.crypt(access_code,cfg.code_hash) is distinct from cfg.code_hash then
+    return jsonb_build_object('ok',false,'message','Incorrect community access code.');
+  end if;
+  insert into private.von_community_members(user_id,revision) values(uid,cfg.revision)
+    on conflict(user_id) do update set revision=excluded.revision,granted_at=now();
+  delete from private.von_community_attempts where user_id=uid;
+  return jsonb_build_object('ok',true);
+end; $$;
+revoke all on function private.community_join(text) from public,anon,authenticated;
+grant execute on function private.community_join(text) to authenticated;
+create function public.join_community(access_code text) returns jsonb
+language sql security invoker set search_path = '' as $$
+  select private.community_join(access_code);
+$$;
+revoke all on function public.join_community(text) from public,anon,authenticated;
+grant execute on function public.join_community(text) to authenticated;
+
+-- Protect writes at the database rather than only in the browser.
+alter policy products_insert on public.products with check (
+  (select private.community_can_contribute()) and owner_id=(select auth.uid())
+  and not exists(select 1 from unnest(images) as p where p not like (select auth.uid())::text||'/%')
+);
+alter policy products_update on public.products using (
+  owner_id=(select auth.uid()) and (select private.community_can_contribute())
+) with check (
+  (select private.community_can_contribute()) and owner_id=(select auth.uid())
+  and not exists(select 1 from unnest(images) as p where p not like (select auth.uid())::text||'/%')
+);
+alter policy reviews_insert on public.product_reviews with check (
+  owner_id=(select auth.uid()) and (select private.community_can_contribute())
+);
+alter policy reviews_update on public.product_reviews using (
+  owner_id=(select auth.uid()) and (select private.community_can_contribute())
+) with check (
+  owner_id=(select auth.uid()) and (select private.community_can_contribute())
+);
+alter policy von_image_insert on storage.objects with check (
+  bucket_id='von-images' and (storage.foldername(name))[1]=(select auth.uid())::text
+  and (select private.community_can_contribute())
+);
+
 commit;

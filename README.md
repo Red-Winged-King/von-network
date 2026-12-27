@@ -1,6 +1,6 @@
 # VON Network V2 — red / black neon
 
-Responsive GitHub Pages frontend + Supabase shared backend. The public HTML preview deliberately does not impersonate a functioning database. It contains the homepage, 15 supplier categories, shipping guide, product research interface, year-selectable seasonal calendar, 33 website resources, and listing optimization guide. Product and admin writes, reviews, watchlists and supplier unlocks only work once a real Supabase project is connected.
+Responsive GitHub Pages frontend + Supabase shared backend. The public HTML preview deliberately does not impersonate a functioning database. It contains the homepage, 15 supplier categories, shipping guide, product research interface, year-selectable seasonal calendar, 33 website resources, and listing optimization guide. Product and admin writes, reviews, watchlists and supplier unlocks use the connected Supabase project. Community posts require a signed-in account plus a separate contributor access code.
 
 ## Files
 - `index.html`, `styles.css`, `data.js`, `app.js`: public website.
@@ -21,6 +21,18 @@ Responsive GitHub Pages frontend + Supabase shared backend. The public HTML prev
 5. Set the public project URL and **publishable** key in `config.js`. If your project's older key is marked anon, that public key is also appropriate. Never use the service-role or secret key in a browser.
 6. Sign in as Affan, navigate to Administrator, and set each supplier's independently generated random password (minimum 16 characters) and private information. No supplier record is pre-populated. Private information is stored as text in a non-exposed schema, and passwords as bcrypt hashes. The server verifies unlock requests for signed-in users, with an eight-attempt/15-minute per-account limit. Code rotation is possible via the same admin form. Do not distribute codes publicly; anyone with a valid purchased code can read or copy that supplier's content. Auth CAPTCHA and rate limits are still recommended to limit automated signups. Add a scheduled cleanup of old attempts if traffic warrants it.
 
+### Google sign-in
+The live site is at https://red-winged-king.github.io/von-network/. Configure the Supabase Auth Site URL and redirect allowlist with that exact URL. The frontend uses Supabase OAuth with PKCE, strips query strings and fragments from the return URL, and checks whether Google is enabled before showing an active sign-in button.
+
+1. Create a web-app OAuth client in the Google Cloud Console. Complete Google Auth Platform branding and audience settings as appropriate for VON Network. Use only basic profile/email identity scopes.
+2. The authorized JavaScript origin is `https://red-winged-king.github.io`. The authorized redirect URI is the **callback URL shown by the Supabase Google provider settings**, typically `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. Enter the generated client ID and secret directly in Supabase Authentication → Sign In / Providers → Google; enable the provider. Never put the Google client secret in this repository or the browser.
+4. Reload VON Network and test the Google account chooser, callback, session, and sign-out. PKCE email confirmation and Google redirects should complete in the same browser where the flow began. The UI keeps the Google button disabled until the provider is enabled.
+5. Follow Google's publishing requirements for external users; testing mode restricts access to authorized test users. Review privacy, moderation and abuse controls before sharing widely.
+
+### Community product ratings
+Anyone can browse products and reviews. A signed-in user can enter the current shared code once to unlock posting; code checking, hashing, per-account and global rate limits, access grants, product/review write policies, and image upload permissions are handled in the database. A grant is attached to the account and current code revision. Never commit the code or its hash into the public repository. Configure the current code hash separately as the project owner in the non-exposed `private.von_community_config` table; rotate the revision when changing the code. Short shared codes should only gate low-risk community contributions, not sensitive supplier information. All product content is public. Users may modify/delete their own content, while the administrator can remove inappropriate content.
+
 ## 2. Publish on GitHub Pages
 1. Create a new GitHub repository named `von-network` (or use the existing project repository with explicit approval).
 2. Upload the frontend files and the entire `media/` folder to the default branch's root. Do NOT put the real supplier content, passwords, secret keys, user exports, or database backups in Git.
@@ -30,6 +42,7 @@ Responsive GitHub Pages frontend + Supabase shared backend. The public HTML prev
 
 ## 3. Production acceptance checks
 - Signed-out visitor: public guide routes, calendar, directory and approved public content work; private records cannot be queried.
+- Confirm a signed-in account without community access cannot create a product, review or upload a photo directly via the API; a member who enters the code can contribute. Verify another account does not inherit the grant. Public browsing stays open.
 - Two test accounts: user A creates/edits/deletes their own product; user B reads it and reviews it but cannot change A's product via frontend or direct API. Both have separate watchlists.
 - Upload valid JPEG/PNG/WebP/GIF images under 5 MB and test removal; try invalid MIME/oversize. All community images are publicly accessible; do not upload personal info or private supplier materials.
 - Signed-out/signed-in non-admin attempts to change seasonal or directory content must fail at the database level.
