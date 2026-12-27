@@ -10,7 +10,7 @@ create table private.von_admins (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
 create table private.von_supplier_records (
-  supplier_id text primary key check (supplier_id in ('clothing','watch-audio','plush','shoes','women-jewelry','women-clothing','perfume','all','mens','jewelry-watch','clothing-shoes','electronics','women-fashion','beginner')),
+  supplier_id text primary key check (supplier_id in ('clothing','watch-audio','plush','shoes','women-jewelry','women-clothing','perfume','sunglasses','all','mens','jewelry-watch','clothing-shoes','electronics','women-fashion','beginner')),
   password_hash text not null,
   body text not null check (length(body) between 1 and 20000),
   updated_at timestamptz not null default now()
@@ -141,7 +141,7 @@ declare
   attempt_count integer;
 begin
   if uid is null then return jsonb_build_object('ok',false,'message','Sign in first.'); end if;
-  if unlock_supplier.supplier_id not in ('clothing','watch-audio','plush','shoes','women-jewelry','women-clothing','perfume','all','mens','jewelry-watch','clothing-shoes','electronics','women-fashion','beginner') then
+  if unlock_supplier.supplier_id not in ('clothing','watch-audio','plush','shoes','women-jewelry','women-clothing','perfume','sunglasses','all','mens','jewelry-watch','clothing-shoes','electronics','women-fashion','beginner') then
     return jsonb_build_object('ok',false,'message','Supplier unavailable.');
   end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext(uid::text));
@@ -194,12 +194,12 @@ grant execute on function public.unlock_supplier(text,text),public.set_supplier(
 
 insert into public.seasonal_products (id,name,seasons,months,events,buy_period,notes,year_round) values
 ('starter-spring-1','Light jackets & spring clothing',array['Spring']::text[],array[2,3,4]::smallint[],'Spring wardrobe refresh','January–February','Check local climate and actual sold comps.',false),
-('starter-spring-2','Giftable jewelry',array['Spring']::text[],array[4,5,6]::smallint[],'Mother’s Day, graduation','March–April','Verify quality and authentic branding.',false),
+('starter-spring-2','Giftable jewelry',array['Spring']::text[],array[4,5,6]::smallint[],'Mother’s Day, graduation','March–April','Check quality and branding.',false),
 ('starter-summer-1','Summer hats & sunglasses',array['Summer']::text[],array[5,6,7,8]::smallint[],'Summer travel','March–May','Research sizes and condition.',false),
 ('starter-fall-1','Backpacks & school accessories',array['Fall']::text[],array[7,8,9]::smallint[],'Back-to-school','May–June','Plan for regional school calendars.',false),
-('starter-fall-2','Hoodies & layering pieces',array['Fall','Winter']::text[],array[9,10,11,12,1,2]::smallint[],'Cool weather, holiday shopping','July–September','Compare authentic sold listings by size.',false),
+('starter-fall-2','Hoodies & layering pieces',array['Fall','Winter']::text[],array[9,10,11,12,1,2]::smallint[],'Cool weather, holiday shopping','July–September','Compare sold listings by size.',false),
 ('starter-winter-1','Winter clothing & giftable collectibles',array['Winter']::text[],array[11,12,1,2]::smallint[],'Holiday shopping, New Year','September–October','Allow enough shipping time for gifts.',false),
-('starter-all-1','Everyday jewelry & watches','{}'::text[],'{}'::smallint[],'Birthdays, everyday wear','Test small batches as demand warrants','Validate authenticity, condition and margins. Demand varies.',true),
+('starter-all-1','Everyday jewelry & watches','{}'::text[],'{}'::smallint[],'Birthdays, everyday wear','Test small batches as demand warrants','Check condition, margins and demand.',true),
 ('starter-all-2','Collectible plush & accessories','{}'::text[],'{}'::smallint[],'Birthdays, collectors','Reorder after verified demand','Some specific designs are seasonal; compare completed sales.',true);
 
 insert into public.websites(id,name,url,description,category,pricing,sort_order) values
@@ -219,11 +219,11 @@ insert into public.websites(id,name,url,description,category,pricing,sort_order)
 ('site-13','Shippo','https://goshippo.com','Compare carriers, print labels and manage shipments.','Shipping & Packaging','Free + paid plans · postage extra',13),
 ('site-14','Uline','https://www.uline.com','Bulk packaging and business supplies.','Shipping & Packaging','Free browsing · purchases paid',14),
 ('site-15','Walmart','https://www.walmart.com','Boxes, tape, packaging and retail sourcing.','Shipping & Packaging','Free browsing · purchases paid',15),
-('site-16','Alibaba','https://www.alibaba.com','Wholesale sourcing; verify suppliers and authentic goods.','Sourcing & Wholesale','Free browsing · purchases paid',16),
+('site-16','Alibaba','https://www.alibaba.com','Wholesale sourcing; compare suppliers and minimum order quantities.','Sourcing & Wholesale','Free browsing · purchases paid',16),
 ('site-17','AliExpress','https://www.aliexpress.com','Small-batch sourcing; check quality, provenance and rules.','Sourcing & Wholesale','Free browsing · purchases paid',17),
 ('site-18','Faire','https://www.faire.com','Wholesale marketplace for qualifying retailers.','Sourcing & Wholesale','Account eligibility · purchases paid',18),
 ('site-19','1688','https://www.1688.com','Chinese wholesale marketplace; account, language and import requirements may apply.','Sourcing & Wholesale','Free browsing · purchases paid',19),
-('site-20','DHgate','https://www.dhgate.com','Wholesale marketplace; verify provenance and avoid counterfeit goods.','Sourcing & Wholesale','Free browsing · purchases paid',20),
+('site-20','DHgate','https://www.dhgate.com','Wholesale marketplace; compare supplier reviews and product details.','Sourcing & Wholesale','Free browsing · purchases paid',20),
 ('site-21','Google Trends','https://trends.google.com','Compare relative search interest over time.','Product & Market Research','Free',21),
 ('site-22','Google Lens','https://lens.google','Identify visually similar products and research details.','Product & Market Research','Free',22),
 ('site-23','eBay Product Research','https://www.ebay.com/sh/research','Research eBay sales data through Seller Hub.','Product & Market Research','Free tool · seller account required',23),

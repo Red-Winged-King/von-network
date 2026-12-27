@@ -8,7 +8,7 @@ sections:[
 ["listing","✦","Listing Optimization","Improve listings, pricing and photography."]
 ],
 suppliers:[
-["clothing","👕","All Clothing Suppliers"],["watch-audio","⌚","Watches + Earbuds + Speakers Bundle"],["plush","🧸","Teddy Bear & Plushie Supplier"],["shoes","👟","Shoe Supplier"],["women-jewelry","💍","Women's Jewelry Supplier"],["women-clothing","👗","Women's Clothing Supplier"],["perfume","🧴","Perfume Supplier"],["all","🗃️","All Suppliers Bundle"],["mens","🧥","Men's Fashion Bundle"],["jewelry-watch","💎","Jewelry + Watches Bundle"],["clothing-shoes","👞","Clothing + Shoes Bundle"],["electronics","🎧","Electronics Bundle"],["women-fashion","👜","Women's Fashion + Jewelry Bundle"],["beginner","🚀","Beginner Reseller Bundle"]
+["clothing","👕","All Clothing Suppliers"],["watch-audio","⌚","Watches + Earbuds + Speakers Bundle"],["plush","🧸","Teddy Bear & Plushie Supplier"],["shoes","👟","Shoe Supplier"],["women-jewelry","💍","Women's Jewelry Supplier"],["women-clothing","👗","Women's Clothing Supplier"],["perfume","🧴","Perfume Supplier"],["sunglasses","🕶️","Sunglasses Supplier"],["all","🗃️","All Suppliers Bundle"],["mens","🧥","Men's Fashion Bundle"],["jewelry-watch","💎","Jewelry + Watches Bundle"],["clothing-shoes","👞","Clothing + Shoes Bundle"],["electronics","🎧","Electronics Bundle"],["women-fashion","👜","Women's Fashion + Jewelry Bundle"],["beginner","🚀","Beginner Reseller Bundle"]
 ],
 pickup:"Please scan each package individually upon pickup so that tracking updates immediately and the packages are marked as shipped. Thank you!",
 months:[
@@ -17,12 +17,12 @@ months:[
 seasons:["Spring","Summer","Fall","Winter"],
 starterSeasonal:[
 {id:"starter-spring-1",name:"Light jackets & spring clothing",seasons:["Spring"],months:[2,3,4],events:"Spring wardrobe refresh",buy_period:"January–February",notes:"Check local climate and actual sold comps.",year_round:false,images:[]},
-{id:"starter-spring-2",name:"Giftable jewelry",seasons:["Spring"],months:[4,5,6],events:"Mother’s Day, graduation",buy_period:"March–April",notes:"Verify quality and authentic branding.",year_round:false,images:[]},
+{id:"starter-spring-2",name:"Giftable jewelry",seasons:["Spring"],months:[4,5,6],events:"Mother’s Day, graduation",buy_period:"March–April",notes:"Check quality and branding.",year_round:false,images:[]},
 {id:"starter-summer-1",name:"Summer hats & sunglasses",seasons:["Summer"],months:[5,6,7,8],events:"Summer travel",buy_period:"March–May",notes:"Research sizes and condition.",year_round:false,images:[]},
 {id:"starter-fall-1",name:"Backpacks & school accessories",seasons:["Fall"],months:[7,8,9],events:"Back-to-school",buy_period:"May–June",notes:"Plan for regional school calendars.",year_round:false,images:[]},
-{id:"starter-fall-2",name:"Hoodies & layering pieces",seasons:["Fall","Winter"],months:[9,10,11,12,1,2],events:"Cool weather, holiday shopping",buy_period:"July–September",notes:"Compare authentic sold listings by size.",year_round:false,images:[]},
+{id:"starter-fall-2",name:"Hoodies & layering pieces",seasons:["Fall","Winter"],months:[9,10,11,12,1,2],events:"Cool weather, holiday shopping",buy_period:"July–September",notes:"Compare sold listings by size.",year_round:false,images:[]},
 {id:"starter-winter-1",name:"Winter clothing & giftable collectibles",seasons:["Winter"],months:[11,12,1,2],events:"Holiday shopping, New Year",buy_period:"September–October",notes:"Allow enough shipping time for gifts.",year_round:false,images:[]},
-{id:"starter-all-1",name:"Everyday jewelry & watches",seasons:[],months:[],events:"Birthdays, everyday wear",buy_period:"Test small batches as demand warrants",notes:"Validate authenticity, condition and margins. Demand varies.",year_round:true,images:[]},
+{id:"starter-all-1",name:"Everyday jewelry & watches",seasons:[],months:[],events:"Birthdays, everyday wear",buy_period:"Test small batches as demand warrants",notes:"Check condition, margins and demand.",year_round:true,images:[]},
 {id:"starter-all-2",name:"Collectible plush & accessories",seasons:[],months:[],events:"Birthdays, collectors",buy_period:"Reorder after verified demand",notes:"Some specific designs are seasonal; compare completed sales.",year_round:true,images:[]}
 ],
 websites:[
@@ -42,11 +42,11 @@ websites:[
 ["Shippo","https://goshippo.com","Compare carriers, print labels and manage shipments.","Shipping & Packaging","Free + paid plans · postage extra"],
 ["Uline","https://www.uline.com","Bulk packaging and business supplies.","Shipping & Packaging","Free browsing · purchases paid"],
 ["Walmart","https://www.walmart.com","Boxes, tape, packaging and retail sourcing.","Shipping & Packaging","Free browsing · purchases paid"],
-["Alibaba","https://www.alibaba.com","Wholesale sourcing; verify suppliers and authentic goods.","Sourcing & Wholesale","Free browsing · purchases paid"],
+["Alibaba","https://www.alibaba.com","Wholesale sourcing; compare suppliers and minimum order quantities.","Sourcing & Wholesale","Free browsing · purchases paid"],
 ["AliExpress","https://www.aliexpress.com","Small-batch sourcing; check quality, provenance and rules.","Sourcing & Wholesale","Free browsing · purchases paid"],
 ["Faire","https://www.faire.com","Wholesale marketplace for qualifying retailers.","Sourcing & Wholesale","Account eligibility · purchases paid"],
 ["1688","https://www.1688.com","Chinese wholesale marketplace; account, language and import requirements may apply.","Sourcing & Wholesale","Free browsing · purchases paid"],
-["DHgate","https://www.dhgate.com","Wholesale marketplace; verify provenance and avoid counterfeit goods.","Sourcing & Wholesale","Free browsing · purchases paid"],
+["DHgate","https://www.dhgate.com","Wholesale marketplace; compare supplier reviews and product details.","Sourcing & Wholesale","Free browsing · purchases paid"],
 ["Google Trends","https://trends.google.com","Compare relative search interest over time.","Product & Market Research","Free"],
 ["Google Lens","https://lens.google","Identify visually similar products and research details.","Product & Market Research","Free"],
 ["eBay Product Research","https://www.ebay.com/sh/research","Research eBay sales data through Seller Hub.","Product & Market Research","Free tool · seller account required"],
@@ -98,8 +98,8 @@ listingAI:[
   }
 ],
 listing:[
-["📝","Product titles",["Lead with the exact brand (when authentic), product type, color, size or model that matters.","Use descriptive language buyers actually search for. Skip keyword stuffing and unrelated brands.","Example: “Black digital watch with resin strap – 42 mm” (only if accurate)."]],
-["📋","Product descriptions",["Open with one short useful sentence, then condition, size, material, included items and any flaws.","Describe modifications honestly and disclose missing tags or packaging. Never claim authenticity without proof.","Tell buyers your realistic handling time. Keep text readable and scan-friendly."]],
+["📝","Product titles",["Lead with the exact brand, product type, color, size or model that matters.","Use descriptive language buyers actually search for. Skip keyword stuffing and unrelated brands.","Example: “Black digital watch with resin strap – 42 mm”."]],
+["📋","Product descriptions",["Open with one short useful sentence, then condition, size, material, included items and any flaws.","Disclose modifications, missing tags or packaging, and only make verified claims.","Tell buyers your realistic handling time. Keep text readable and scan-friendly."]],
 ["#","Keywords and hashtags",["Include relevant search phrases naturally and accurate product categories.","Select a few relevant hashtags where the marketplace supports them.","Avoid misleading, unrelated, or excessive keywords."]],
 ["📷","Product photography",["Use natural, even light, a clean background and a sharp lens.","Show front, back, sides, labels, relevant details and every flaw. Use your actual product.","Crop consistently and avoid edits that misrepresent color, condition or size."]],
 ["▧","Thumbnails",["Choose a clear first image with the product centered, filling most of the frame.","Test different original photos to see what draws quality buyer interest.","Keep text, logos and graphics minimal; do not cover important product details."]],

@@ -1,6 +1,6 @@
 # VON Network V2 — red / black neon
 
-Responsive GitHub Pages frontend + Supabase shared backend. The public HTML preview deliberately does not impersonate a functioning database. It contains the homepage, 14 supplier categories, shipping guide, product research interface, year-selectable seasonal calendar, 33 website resources, and listing optimization guide. Product and admin writes, reviews, watchlists and supplier unlocks only work once a real Supabase project is connected.
+Responsive GitHub Pages frontend + Supabase shared backend. The public HTML preview deliberately does not impersonate a functioning database. It contains the homepage, 15 supplier categories, shipping guide, product research interface, year-selectable seasonal calendar, 33 website resources, and listing optimization guide. Product and admin writes, reviews, watchlists and supplier unlocks only work once a real Supabase project is connected.
 
 ## Files
 - `index.html`, `styles.css`, `data.js`, `app.js`: public website.
